@@ -1,0 +1,69 @@
+***Docker container commands***
+
+1.docker run container-name = (create and run container forground)
+2.docker run -d container-name = (create and run container background)
+3.docker run -d -P container-name = (create and run container with automatic allocate port number)
+4.docker run -d -p 80:80 container-name = (create and run expose container with allocate port number)
+5.docker ps = (show all running containers)
+6.docker ps -a = (show both run & stop containers)
+7.docker inspect container-id = (show detail info about container)
+8.docker exec -it container-id bash = (used login to container)
+9.docker logs container-id = (check the container related logs)
+10.docker container stats = (show the container contain & memory etc)
+11.docker stop container-id = (stop the container)
+12.docker start container-id = (start the container)
+13.docker rm -f container-id = (delete the specific one container)
+14.docker rm -f $(docker ps -q) = (delete all running containers)
+15.docker rm -f $(docker ps -aq) = (delete both run & stop containers)
+***Docker image commands***
+1.docker pull image-name = (download the image in local machine)
+2.docker images = (check the create new image)
+3.docker image list = (check the create new image)
+4.docker tag image-id username/repo:tag = (attach the tag in image)
+5.docker login -u username = (login your dockhub account)
+6.docker push username/repo:tag = (push the image in your repo & dockhub account)
+7.docker image rm -f image-id = (delete a image forcefully)
+8.docker rmi image-id = (delete a specific docker image)
+9.docker rmi image1 image2 image3 = (delete multiple images)
+10.docker rmi -f $(docker images -q) = (delete all docker images)
+11.docker image prune = (delete a unused images)
+12.docker image prune -a = (delete all unused images)
+
+***Docker file copy command in container***
+
+1.docker cp <file-name> <container-name>:<container-path
+#Example = docker cp index.html container-name:/usr/share/nginx/html
+***Docker container path in nginx & httpd***
+1.nginx = /usr/share/nginx/html
+2.httpd = /usr/local/apache2/htdocs
+
+***Docker network command***
+
+1.docker network create --subnet "172.18.0.0./20" network-name = (create a new network)
+2.docker network list = (show a list of network)
+3.docker run -d -P --network-name = ()
+4.docker run -d -P --network-host = ()
+5.docker inspect network-id = ()
+6.docker network prune = ()
+7.docker network rm network id = ()
+
+***Docker volume command***
+
+1./var/lib/docker = (location of docker volume)
+2.docker volume create volume-name = (create a new volume)
+3.docker volume list = (show the create volume)
+4.docker run -v volume-name:/usr/share/nginx/html -d -P nginx = (create a new container and attach a volume)
+5.docker volume rm volume-name = (delete a specific one volume)
+6.docker volume rm $(docker volume ls -q) = (delete a all volumes)
+
+***Docker file command***
+
+$ vim Dockerfile
+FROM ubuntu
+RUN apt update -y
+RUN apt install nginx -y
+WORKDIR /var/www/html
+COPY index.html /var/www/html
+CMD ["nginx","-g","daemon off;"]
+$ docker build -t nginx . = (used to run all command in write dockerfile)
+$ docker run -itd --name container-name -p 80:80 image-name = (create a image to container)
